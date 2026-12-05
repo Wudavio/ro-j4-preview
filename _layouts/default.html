@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>四轉職業設計</title>
+<style>
+:root{--bg:#16181d;--panel:#1d2027;--row:#22262f;--line:#343a46;--text:#e6e8ec;--dim:#a9b0bd;--link:#7db4ff;--accent:#e9c46a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1320px;margin:0 auto;padding:24px 20px 80px}
+h1,h2,h3,h4{line-height:1.35}
+h1{font-size:28px;border-bottom:1px solid var(--line);padding-bottom:10px}
+h2{margin-top:48px;border-bottom:1px solid var(--line);padding-bottom:8px;color:var(--accent)}
+h3{margin-top:40px}
+h4{color:var(--dim);margin-bottom:8px}
+a{color:var(--link)}
+hr{border:0;border-top:1px solid var(--line)}
+code{background:#2a2f39;padding:1px 6px;border-radius:5px;font-size:.9em;overflow-wrap:anywhere}
+a{overflow-wrap:anywhere}
+blockquote{margin:16px 0;padding:4px 16px;border-left:3px solid var(--accent);background:var(--panel);color:var(--dim);border-radius:0 8px 8px 0}
+table{display:block;width:max-content;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:0 0 20px}
+th,td{border:1px solid var(--line);padding:8px 12px;vertical-align:middle}
+th{background:var(--row)}
+tbody tr{background:var(--panel)}
+tbody tr:nth-child(even){background:var(--row)}
+img{max-width:100%}
+img[src*="j4-assets/job"],img[src*="j4-assets/mount"],img[src*="j4-assets/dk"]{image-rendering:pixelated;max-width:none}
+img[src*="j4-gif"]{display:block;width:480px;max-width:none;border-radius:8px}
+
+/* 技能表：固定三欄，GIF 放大到原始寬度 */
+table:has(img[src*="j4-gif"]){display:table;width:100%}
+table:has(img[src*="j4-gif"]) td:first-child{width:190px;min-width:170px}
+table:has(img[src*="j4-gif"]) td:nth-child(2){width:504px}
+
+/* 較窄的螢幕：技能表每招直向堆疊，GIF 撐滿寬度 */
+@media (max-width:1100px){
+  table:has(img[src*="j4-gif"]),table:has(img[src*="j4-gif"]) tbody,table:has(img[src*="j4-gif"]) tr,table:has(img[src*="j4-gif"]) td{display:block;width:100%!important;min-width:0!important}
+  table:has(img[src*="j4-gif"]) thead{display:none}
+  table:has(img[src*="j4-gif"]) tr{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px}
+  table:has(img[src*="j4-gif"]) td{border:0;text-align:left!important}
+  img[src*="j4-gif"]{width:100%;max-width:560px;height:auto;margin:0 auto}
+}
+</style>
+</head>
+<body>
+<main>
+{{ content }}
+</main>
+</body>
+</html>
