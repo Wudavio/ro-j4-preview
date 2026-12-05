@@ -24,9 +24,9 @@
 RO 魔改版怎麼看：
 
 - 每段影片分兩部分（左上角有標示）：**基本**＝一圈 16 隻怪；**強化**＝散開 24 隻怪，範圍×2、投射物＋4、目標＋8。
-- 畫面上的 100 是固定測試傷害，只用來看打到誰。**尚未接進實際技能，也沒做數值平衡。**
-- 音效是錄影時照遊戲播放的時間點與音量混進影片。11 招沒有官方音效，影片是無聲的。
-- 5 招沒有原始特效，借同職業其他招的素材（各招下方有註明）。
+- 畫面上的 100 是固定測試傷害，只用來看打到誰。影片是接進實際技能前錄的。
+- 音效是錄影時照遊戲播放的時間點與音量混進影片。表中 7 支影片的招沒有官方音效，是無聲的。
+- 獵鷹迴旋、野性步伐、聖花、星光踢、能量砲擊沒有原始特效，**遊戲裡固定用手繪版**。
 - 較小的紅色數字是角色身上裝備帶的流血傷害，和這些招無關。
 
 ## 1. 盧恩騎士 → 龍騎士 Dragon Knight（主色：暗金＋熔岩紅）
@@ -66,8 +66,8 @@ RO 魔改版怎麼看：
 | 技能 | 手繪版 | RO 原始特效 | RO 魔改版 |
 |---|:-:|:-:|:-:|
 | ![5330](j4-assets/skill5330.png)<br>**疾風暴 Gale Storm**<br>ID 5330 | <img src="j4-gif/windhawk_1_v2.gif" alt="疾風暴 Gale Storm 手繪版" width="320"> | <img src="j4-gif/official/windhawk_1.png" alt="疾風暴 Gale Storm 原始特效" width="320"><br><label class="src"><input type="checkbox"><span class="t">來源檔（3） ▸</span><span class="b"><code>galestorm/galestorm/galestorm.str</code><br><code>galestorm/galestorm_cast/galestorm_cast.str</code><br><code>galestorm/galestorm_hit/galestorm_hit.str</code></span></label> | <video src="j4-gif/remix/windhawk_1.mp4" poster="j4-gif/remix/windhawk_1.jpg" width="360" controls loop playsinline preload="none"></video><br><a href="j4-gif/remix/windhawk_1.mp4">開啟影片</a> |
-| ![5329](j4-assets/skill5329.png)<br>**獵鷹迴旋 Hawk Boomerang**<br>ID 5329 | <img src="j4-gif/windhawk_2_v2.gif" alt="獵鷹迴旋 Hawk Boomerang 手繪版" width="320"> | 無<br>官方沒有動畫，只有音效（[roBrowserLegacy 的紀錄](https://github.com/MrAntares/roBrowserLegacy/pull/1449)） | <video src="j4-gif/remix/windhawk_2.mp4" poster="j4-gif/remix/windhawk_2.jpg" width="360" controls loop playsinline preload="none"></video><br><a href="j4-gif/remix/windhawk_2.mp4">開啟影片</a>・借用「疾風暴」素材 |
-| **野性步伐 Wild Walk**<br>ID 6520 | <img src="j4-gif/windhawk_3_v2.gif" alt="野性步伐 Wild Walk 手繪版" width="320"> | 無<br>美術只在 iRO 2026-02 客戶端，公開素材站沒有（[說明](https://github.com/MrAntares/roBrowserLegacy/pull/1465)） | <video src="j4-gif/remix/windhawk_3.mp4" poster="j4-gif/remix/windhawk_3.jpg" width="360" controls loop playsinline preload="none"></video><br><a href="j4-gif/remix/windhawk_3.mp4">開啟影片</a>・借用「疾風暴」素材・無音效 |
+| ![5329](j4-assets/skill5329.png)<br>**獵鷹迴旋 Hawk Boomerang**<br>ID 5329 | <img src="j4-gif/windhawk_2_v2.gif" alt="獵鷹迴旋 Hawk Boomerang 手繪版" width="320"> | 無<br>官方沒有動畫，只有音效（[roBrowserLegacy 的紀錄](https://github.com/MrAntares/roBrowserLegacy/pull/1449)） | 採用手繪版（左欄） |
+| **野性步伐 Wild Walk**<br>ID 6520 | <img src="j4-gif/windhawk_3_v2.gif" alt="野性步伐 Wild Walk 手繪版" width="320"> | 無<br>美術只在 iRO 2026-02 客戶端，公開素材站沒有（[說明](https://github.com/MrAntares/roBrowserLegacy/pull/1465)） | 採用手繪版（左欄） |
 
 ## 6. 宮廷樂師 → 天籟頌者 Troubadour／Trouvere（主色：玫瑰金＋夜藍）
 
@@ -82,7 +82,7 @@ RO 魔改版怎麼看：
 | 技能 | 手繪版 | RO 原始特效 | RO 魔改版 |
 |---|:-:|:-:|:-:|
 | ![5273](j4-assets/skill5273.png)<br>**神裁 Arbitrium**<br>ID 5273 | <img src="j4-gif/cardinal_1_v2.gif" alt="神裁 Arbitrium 手繪版" width="320"> | <img src="j4-gif/official/cardinal_1.png" alt="神裁 Arbitrium 原始特效" width="320"><br><label class="src"><input type="checkbox"><span class="t">來源檔（5） ▸</span><span class="b"><code>arbitrium/arbitrium/arbitrium.str</code><br><code>arbitrium/arbitrium_bottom/arbitrium_bottom.str</code><br><code>arbitrium/arbitrium_cast/arbitrium_cast.str</code><br><code>arbitrium/arbitrium_cast_bottom/arbitrium_cast_bottom.str</code><br><code>arbitrium/arbitrium_hit/arbitrium_hit.str</code></span></label> | <video src="j4-gif/remix/cardinal_1.mp4" poster="j4-gif/remix/cardinal_1.jpg" width="360" controls loop playsinline preload="none"></video><br><a href="j4-gif/remix/cardinal_1.mp4">開啟影片</a> |
-| **聖花 Divinus Flos**<br>ID 6518 | <img src="j4-gif/cardinal_2_v2.gif" alt="聖花 Divinus Flos 手繪版" width="320"> | 無<br>美術只在 iRO 2026-02 客戶端，公開素材站沒有；[這個 PR 有實機截圖](https://github.com/MrAntares/roBrowserLegacy/pull/1445) | <video src="j4-gif/remix/cardinal_2.mp4" poster="j4-gif/remix/cardinal_2.jpg" width="360" controls loop playsinline preload="none"></video><br><a href="j4-gif/remix/cardinal_2.mp4">開啟影片</a>・借用「神裁」素材・無音效 |
+| **聖花 Divinus Flos**<br>ID 6518 | <img src="j4-gif/cardinal_2_v2.gif" alt="聖花 Divinus Flos 手繪版" width="320"> | 無<br>美術只在 iRO 2026-02 客戶端，公開素材站沒有；[這個 PR 有實機截圖](https://github.com/MrAntares/roBrowserLegacy/pull/1445) | 採用手繪版（左欄） |
 | ![5279](j4-assets/skill5279.png)<br>**聖靈風暴 Pneumaticus Procella**<br>ID 5279 | <img src="j4-gif/cardinal_3_v2.gif" alt="聖靈風暴 Pneumaticus Procella 手繪版" width="320"> | <img src="j4-gif/official/cardinal_3.png" alt="聖靈風暴 Pneumaticus Procella 原始特效" width="320"><br><label class="src"><input type="checkbox"><span class="t">來源檔（2） ▸</span><span class="b"><code>new_pneumaticusprocella/new_pneumaticusprocella/new_pneumaticusprocella.str</code><br><code>new_pneumaticusprocella/new_pneumaticusprocella_cast/new_pneumaticusprocella_cast.str</code></span></label> | <video src="j4-gif/remix/cardinal_3.mp4" poster="j4-gif/remix/cardinal_3.jpg" width="360" controls loop playsinline preload="none"></video><br><a href="j4-gif/remix/cardinal_3.mp4">開啟影片</a> |
 
 ## 8. 修羅 → 聖裁者 Inquisitor（主色：烈焰橘＋經文金）
@@ -113,7 +113,7 @@ RO 魔改版怎麼看：
 
 | 技能 | 手繪版 | RO 原始特效 | RO 魔改版 |
 |---|:-:|:-:|:-:|
-| **能量砲擊 Energy Cannonade**<br>ID 6508 | <img src="j4-gif/meister_1_v2.gif" alt="能量砲擊 Energy Cannonade 手繪版" width="320"> | 無<br>美術只在 iRO 2026-02 客戶端，公開素材站沒有（[說明](https://github.com/MrAntares/roBrowserLegacy/pull/1465)） | <video src="j4-gif/remix/meister_1.mp4" poster="j4-gif/remix/meister_1.jpg" width="360" controls loop playsinline preload="none"></video><br><a href="j4-gif/remix/meister_1.mp4">開啟影片</a>・借用「斧踏震→衝擊地震」素材・無音效 |
+| **能量砲擊 Energy Cannonade**<br>ID 6508 | <img src="j4-gif/meister_1_v2.gif" alt="能量砲擊 Energy Cannonade 手繪版" width="320"> | 無<br>美術只在 iRO 2026-02 客戶端，公開素材站沒有（[說明](https://github.com/MrAntares/roBrowserLegacy/pull/1465)） | 採用手繪版（左欄） |
 | ![5295](j4-assets/skill5295.png) ![5296](j4-assets/skill5296.png)<br>**斧踏震→衝擊地震 Axe Stomp→Rush Quake**<br>ID 5295、5296 | <img src="j4-gif/meister_2_v2.gif" alt="斧踏震→衝擊地震 Axe Stomp→Rush Quake 手繪版" width="320"> | <img src="j4-gif/official/meister_2.png" alt="斧踏震→衝擊地震 Axe Stomp→Rush Quake 原始特效" width="320"><br><label class="src"><input type="checkbox"><span class="t">來源檔（5） ▸</span><span class="b"><code>new_axe_stomp/new_axe_stomp/new_axe_stomp.str</code><br><code>new_axe_stomp/new_axe_stomp_bottom/new_axe_stomp_bottom.str</code><br><code>new_axe_stomp/new_axe_stomp_hit/new_axe_stomp_hit.str</code><br><code>new_rush_quake/new_rush_quake/new_rush_quake.str</code><br><code>new_rush_quake/new_rush_quake_hit/new_rush_quake_hit.str</code></span></label> | <video src="j4-gif/remix/meister_2.mp4" poster="j4-gif/remix/meister_2.jpg" width="360" controls loop playsinline preload="none"></video><br><a href="j4-gif/remix/meister_2.mp4">開啟影片</a> |
 | ![5298](j4-assets/skill5298.png)<br>**攻擊機械 Attack Machine**<br>ID 5298 | <img src="j4-gif/meister_3_v2.gif" alt="攻擊機械 Attack Machine 手繪版" width="320"> | <img src="j4-gif/official/meister_3.png" alt="攻擊機械 Attack Machine 原始特效" width="320"><br><label class="src"><input type="checkbox"><span class="t">來源檔（5） ▸</span><span class="b"><code>new_a_machine/new_a_machine/new_a_machine.str</code><br><code>new_a_machine/new_a_machine_cast/new_a_machine_cast.str</code><br><code>new_a_machine/new_a_machine_cast_bottom/new_a_machine_cast_bottom.str</code><br><code>new_a_machine/new_a_machine_attack/new_a_machine_attack.str</code><br><code>new_a_machine/new_a_machine_hit/new_a_machine_hit.str</code></span></label> | <video src="j4-gif/remix/meister_3.mp4" poster="j4-gif/remix/meister_3.jpg" width="360" controls loop playsinline preload="none"></video><br><a href="j4-gif/remix/meister_3.mp4">開啟影片</a> |
 
@@ -131,7 +131,7 @@ RO 魔改版怎麼看：
 |---|:-:|:-:|:-:|
 | ![5474](j4-assets/skill5474.png)<br>**全天之星 All in the Sky**<br>ID 5474 | <img src="j4-gif/sky_emperor_1_v2.gif" alt="全天之星 All in the Sky 手繪版" width="320"> | <img src="j4-gif/official/sky_emperor_1.png" alt="全天之星 All in the Sky 原始特效" width="320"><br><label class="src"><input type="checkbox"><span class="t">來源檔（1） ▸</span><span class="b"><code>sky_emperor/ske_all_in_the_sky/ske_all_in_the_sky.str</code></span></label> | <video src="j4-gif/remix/sky_emperor_1.mp4" poster="j4-gif/remix/sky_emperor_1.jpg" width="360" controls loop playsinline preload="none"></video><br><a href="j4-gif/remix/sky_emperor_1.mp4">開啟影片</a> |
 | ![5465](j4-assets/skill5465.png) ![5468](j4-assets/skill5468.png)<br>**旭日／明月踢 Rising Sun／Rising Moon**<br>ID 5465、5468 | <img src="j4-gif/sky_emperor_2_v2.gif" alt="旭日／明月踢 Rising Sun／Rising Moon 手繪版" width="320"> | <img src="j4-gif/official/sky_emperor_2.png" alt="旭日／明月踢 Rising Sun／Rising Moon 原始特效" width="320"><br><label class="src"><input type="checkbox"><span class="t">來源檔（1） ▸</span><span class="b"><code>sky_emperor/ske_rising_sun/ske_rising_sun.str</code></span></label> | <video src="j4-gif/remix/sky_emperor_2.mp4" poster="j4-gif/remix/sky_emperor_2.jpg" width="360" controls loop playsinline preload="none"></video><br><a href="j4-gif/remix/sky_emperor_2.mp4">開啟影片</a>・無音效 |
-| **星光踢 Star Light Kick**<br>ID 5504 | <img src="j4-gif/sky_emperor_3_v2.gif" alt="星光踢 Star Light Kick 手繪版" width="320"> | 無<br>美術只在 iRO 2026-02 客戶端，公開素材站沒有；[這個 PR 有實機截圖](https://github.com/MrAntares/roBrowserLegacy/pull/1457) | <video src="j4-gif/remix/sky_emperor_3.mp4" poster="j4-gif/remix/sky_emperor_3.jpg" width="360" controls loop playsinline preload="none"></video><br><a href="j4-gif/remix/sky_emperor_3.mp4">開啟影片</a>・借用「全天之星」素材・無音效 |
+| **星光踢 Star Light Kick**<br>ID 5504 | <img src="j4-gif/sky_emperor_3_v2.gif" alt="星光踢 Star Light Kick 手繪版" width="320"> | 無<br>美術只在 iRO 2026-02 客戶端，公開素材站沒有；[這個 PR 有實機截圖](https://github.com/MrAntares/roBrowserLegacy/pull/1457) | 採用手繪版（左欄） |
 
 ## 14. 獵靈士 → 魂靈師 Soul Ascetic（主色：符紙黃＋幽青）
 
