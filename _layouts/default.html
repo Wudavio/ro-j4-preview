@@ -42,14 +42,21 @@ table:has(img[src*="j4-gif"]) td:nth-child(2){width:504px}
   table:has(img[src*="j4-gif"]) td{border:0;text-align:left!important}
   img[src*="j4-gif"]{width:100%;max-width:560px;height:auto;margin:0 auto}
 }
-/* 對照頁：手繪版與原始特效兩欄 GIF */
+/* 對照頁：手繪版、原始特效、RO 魔改版三欄 */
+.compare main{max-width:1760px}
 .compare table:has(img[src*="j4-gif"]) td:first-child{width:170px}
-.compare table:has(img[src*="j4-gif"]) td:nth-child(2),.compare table:has(img[src*="j4-gif"]) td:nth-child(3){width:42%;text-align:center}
+.compare table:has(img[src*="j4-gif"]) td:nth-child(n+2){width:29%;text-align:center}
 .compare img[src*="j4-gif"]{width:100%;max-width:480px;height:auto;margin:0 auto}
-@media (max-width:1100px){
-  .compare table:has(img[src*="j4-gif"]) td:nth-child(2),.compare table:has(img[src*="j4-gif"]) td:nth-child(3){width:100%!important;text-align:center!important}
+.compare video{display:block;width:100%;max-width:560px;height:auto;aspect-ratio:16/10;margin:0 auto 4px;border-radius:8px;background:#000}
+@media (max-width:1300px){
+  .compare table:has(img[src*="j4-gif"]),.compare table:has(img[src*="j4-gif"]) tbody,.compare table:has(img[src*="j4-gif"]) tr,.compare table:has(img[src*="j4-gif"]) td{display:block;width:100%!important;min-width:0!important}
+  .compare table:has(img[src*="j4-gif"]) thead{display:none}
+  .compare table:has(img[src*="j4-gif"]) tr{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px}
+  .compare table:has(img[src*="j4-gif"]) td{border:0}
+  .compare table:has(img[src*="j4-gif"]) td:nth-child(n+2){text-align:center!important}
   .compare table:has(img[src*="j4-gif"]) td:nth-child(2)::before{content:"手繪版";display:block;color:var(--dim)}
   .compare table:has(img[src*="j4-gif"]) td:nth-child(3)::before{content:"RO 原始特效";display:block;color:var(--dim)}
+  .compare table:has(img[src*="j4-gif"]) td:nth-child(4)::before{content:"RO 魔改版";display:block;color:var(--dim)}
 }
 /* 對照頁：逐招來源檔的展開 */
 .src{display:block;cursor:pointer}
@@ -64,5 +71,9 @@ table:has(img[src*="j4-gif"]) td:nth-child(2){width:504px}
 <main>
 {{ content }}
 </main>
+<script>
+// 一次只播一支，避免多招音效疊在一起
+document.addEventListener('play',function(e){document.querySelectorAll('video').forEach(function(v){if(v!==e.target)v.pause()})},true);
+</script>
 </body>
 </html>
