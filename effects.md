@@ -15,6 +15,7 @@
 
 - 檔名對照取自 [roBrowserLegacy](https://github.com/MrAntares/roBrowserLegacy)，檔案取自 [ragassets](https://github.com/adsonpleal/ragassets) 公開站（拉丁美洲版客戶端）。版權屬 Gravity。
 - **播放速度放慢為原本的 1/3**（官方特效多半不到 1 秒），要比較長度請自行換算。
+- **背景壓暗到一半亮度**，淡色特效才看得清楚；十字聖雨的雨滴依 Lv10 密度隨機落點呈現 2 秒。蜃氣的地面特效是另一種格式（`ez2streffect.bson`），抓不到。
 - 擺放位置是簡化的：施法特效放在角色、主特效放在目標點、命中特效放在木樁；多段或多屬性的招依序每 0.4 秒播一段。未與官方客戶端比對。
 - 只合成 `.str`；對照表裡的 sprite、3D、程序生成類特效沒有畫。沒有音效。
 - 合成器只用龍息爆發和遊戲內實錄比對過。
