@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>四轉職業設計</title>
+<title>{% if page.name == "effects.md" %}四轉特效對照{% else %}四轉職業設計{% endif %}</title>
 <style>
 :root{--bg:#16181d;--panel:#1d2027;--row:#22262f;--line:#343a46;--text:#e6e8ec;--dim:#a9b0bd;--link:#7db4ff;--accent:#e9c46a}
 *{box-sizing:border-box}
@@ -42,9 +42,18 @@ table:has(img[src*="j4-gif"]) td:nth-child(2){width:504px}
   table:has(img[src*="j4-gif"]) td{border:0;text-align:left!important}
   img[src*="j4-gif"]{width:100%;max-width:560px;height:auto;margin:0 auto}
 }
+/* 對照頁：手繪版與原始特效兩欄 GIF */
+.compare table:has(img[src*="j4-gif"]) td:first-child{width:170px}
+.compare table:has(img[src*="j4-gif"]) td:nth-child(2),.compare table:has(img[src*="j4-gif"]) td:nth-child(3){width:42%;text-align:center}
+.compare img[src*="j4-gif"]{width:100%;max-width:480px;height:auto;margin:0 auto}
+@media (max-width:1100px){
+  .compare table:has(img[src*="j4-gif"]) td:nth-child(2),.compare table:has(img[src*="j4-gif"]) td:nth-child(3){width:100%!important;text-align:center!important}
+  .compare table:has(img[src*="j4-gif"]) td:nth-child(2)::before{content:"手繪版";display:block;color:var(--dim)}
+  .compare table:has(img[src*="j4-gif"]) td:nth-child(3)::before{content:"RO 原始特效";display:block;color:var(--dim)}
+}
 </style>
 </head>
-<body>
+<body{% if page.name == "effects.md" %} class="compare"{% endif %}>
 <main>
 {{ content }}
 </main>
