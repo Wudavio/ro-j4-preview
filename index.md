@@ -400,15 +400,49 @@ v2 只有命中累積，小怪清得快的時候反而放不了幾次。v3 改�
 
 ### 素材來源（調查日期 2026-12-05）
 
+沒找到授權明確、可直接下載使用的「RO 角色／怪物素材包」。
+
+#### 本文件各素材的出處
+
+| 素材 | 出處 | 存放位置 |
+|---|---|---|
+| 四轉角色站姿、坐騎圖 | [ragassets 公開站](https://assets.latam-tools.com.br) `/image` | `j4-assets/job*.png`、`mount*.png` |
+| 騎龍側面、走路、攻擊 | ragassets `/image`、`/gif`（job 4280） | `j4-assets/dk4280_*` |
+| 職業圖示、技能圖示 | ragassets `/icons/job`、`/icons/skill` | `j4-assets/icon*.png`、`skill*.png` |
+| 龍息爆發的龍（遊戲內使用） | ragassets（job 4280），`tools/pack_dk_mount.py` 打包 | `hans/overlay/assets/parts/mount_dragon_knight_m.*` |
+| 技能特效預覽 GIF | 本機訓練場錄製（特效模組 `j4fx/`） | `j4-gif/` |
+| 職業 ID、技能 ID、前置、AP、素質成長、等級上限 | rAthena（見下方「資料依據」） | 本文件內文 |
+
+#### 資料依據（rAthena，GPL；只參考數值與名稱，不含圖檔）
+
+- [db/re/skill_tree.yml](https://github.com/rathena/rathena/blob/master/db/re/skill_tree.yml)、[skill_db.yml](https://github.com/rathena/rathena/blob/master/db/re/skill_db.yml)：技能前置、技能 ID 與英文名
+- [db/re/job_stats.yml](https://github.com/rathena/rathena/blob/master/db/re/job_stats.yml)、[job_exp.yml](https://github.com/rathena/rathena/blob/master/db/re/job_exp.yml)：素質成長、Job Lv 上限
+- [src/common/mmo.hpp](https://github.com/rathena/rathena/blob/master/src/common/mmo.hpp)：職業 ID（含坐騎）
+
+#### RO 原版素材的來源與工具
+
 | 來源 | 內容 | 取得方式 | 限制 |
 |---|---|---|---|
-| [ragassets](https://github.com/adsonpleal/ragassets)（本文件使用） | 角色／怪物渲染、各類圖示、卡片圖、音效、BGM | HTTP API，PNG／APNG／GIF／ZIP；可自架 | 公開站無 SLA；自架需自備客戶端檔案 |
-| [zrenderer](https://github.com/zhad3/zrenderer) | 怪物、NPC、各職業 | CLI 或 HTTP server | 必須自備客戶端資源 |
-| [Divine Pride API](https://divine-pride.net/tools/api-doc) | 怪物與道具資料 | 需 API key | 不是動畫圖 |
-| [StrategyWiki](https://strategywiki.org/wiki/Category:Ragnarok_Online_images) | 部分職業圖 | 網頁下載 | 單張圖 |
-| [The Spriters Resource](https://www.spriters-resource.com/pc_computer/ragnarokonline/) | 未確認 | — | 抓取回 403 |
+| [ragassets](https://github.com/adsonpleal/ragassets)（本文件使用） | 角色／怪物渲染、技能與道具圖示、卡片圖、音效、BGM | HTTP API，PNG／APNG／GIF／ZIP；可自架。程式標示 MIT | 公開站無 SLA；自架需自備客戶端檔案 |
+| [zrenderer](https://github.com/zhad3/zrenderer) | 怪物、NPC、各職業（含頭飾、武器、盾、配色） | CLI 或 HTTP server，有 Docker image，PNG／APNG／ZIP。程式標示 MIT | 必須自備客戶端資源 |
+| [Divine Pride API](https://divine-pride.net/tools/api-doc) | 怪物與道具資料 | 需 API key | 查到的是資料與圖示，不是動畫圖 |
+| [StrategyWiki](https://strategywiki.org/wiki/Category:Ragnarok_Online_images) | 部分職業圖 | 網頁下載 | 120×120 單張圖 |
+| [The Spriters Resource](https://www.spriters-resource.com/pc_computer/ragnarokonline/) | 未確認 | — | 抓取時回 403，內容沒讀到 |
+| [Ragnarok Research Lab](https://ragnarokresearchlab.github.io/tools) | 格式文件與開發工具（含 RagLite） | 網頁、GitHub | 不提供素材 |
+| [Sprite Viewer](https://sourceforge.net/projects/spriteviewer)、[SpriteEditor](https://sourceforge.net/projects/spriteeditor/) | `.spr` 檢視與編輯工具 | SourceForge | 需自備 sprite 檔；搜尋結果得知，未實測 |
 
-可商用的替代素材（非 RO 畫風；授權為搜尋摘要，使用前要再確認）：[Monsters Creatures Fantasy](https://luizmelo.itch.io/monsters-creatures-fantasy)（CC0）、[Retro Pixel Monster Asset Pack 2](https://hsmtug.itch.io/retro-pixel-monster-asset-pack-2)、[Pixel RPG Characters Pack](https://mithrillor.itch.io/pixel-rpg-character-pack)（後兩者可商用、不可轉售或散布素材）。
+#### 可商用的替代素材（非 RO 畫風）
+
+授權內容來自搜尋結果摘要，使用前要到頁面上再確認。
+
+| 素材包 | 授權摘要 |
+|---|---|
+| [Monsters Creatures Fantasy](https://luizmelo.itch.io/monsters-creatures-fantasy) | CC0，不需標示作者 |
+| [Retro Pixel Monster Asset Pack 2](https://hsmtug.itch.io/retro-pixel-monster-asset-pack-2) | 24 隻怪＋4 隻王，可商用、免標示，不可轉售或散布 |
+| [Pixel RPG Characters Pack](https://mithrillor.itch.io/pixel-rpg-character-pack) | 可商用，不可轉售、重新上傳、作 AI 訓練資料或 NFT |
+| [RPG Pixel Monsters Assets](https://masuone.itch.io/rpg-pixel-monsters-assets) | 可商用，不可轉售或散布（含修改版） |
+| [2D Character Asset Pack](https://loomy-pixie.itch.io/2d-character-asset-pack) | 模組化角色，個人與商用皆可，最低 2 美元 |
+| [Pixel Art Monsters（32＋5）](https://nyoki-studio.itch.io/asset-pack-pixel-art-monsters-32-mobs-5-bosses-commercial-use-ok) | 可商用；作者註明有 AI 輔助製作 |
 
 ### ragassets 用法（`https://assets.latam-tools.com.br`）
 
