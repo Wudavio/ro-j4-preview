@@ -398,7 +398,7 @@ v2 只有命中累積，小怪清得快的時候反而放不了幾次。v3 改�
 |---|---|---|
 | 職業／技能／素質資料 | rAthena 有（GPL，只參考名稱、前置、AP、素質成長、等級上限） | 直接參考，不搬程式碼 |
 | 四轉角色外觀、職業與技能圖示 | rAthena 不含圖檔、本機無 GRF、HANS 無四轉；**ragassets 公開站抓得到**，樣圖在 `j4-assets/` | 尚未接進角色外觀與圖示；可選：①採用 ragassets 圖；②改用自行取得的 `data.grf`；③沿用三轉外觀＋四轉光環與頭頂徽章 |
-| 技能特效 | 照「七、特效規則」在各職業模組手繪 | 除龍息爆發的龍之外不需新素材 |
+| 技能特效 | 照「七、特效規則」在各職業模組手繪 | 畫面除龍息爆發的龍之外不需新素材；音效已接上 34 招 |
 
 ### 素材來源（調查日期 2026-12-05）
 
@@ -413,6 +413,9 @@ v2 只有命中累積，小怪清得快的時候反而放不了幾次。v3 改�
 | 職業圖示、技能圖示 | ragassets `/icons/job`、`/icons/skill` | `j4-assets/icon*.png`、`skill*.png` |
 | 龍息爆發的龍（遊戲內使用） | ragassets（job 4280），`tools/pack_dk_mount.py` 打包 | `hans/overlay/assets/parts/mount_dragon_knight_m.*` |
 | 技能特效預覽 GIF | 本機訓練場錄製（特效模組 `j4fx/`） | `j4-gif/` |
+| 技能音效（34 招） | ragassets `/effect/sound`；音效名取自 `/effect/skill-map`（ragassets 移植自 roBrowserLegacy） | `hans/overlay/assets/sounds/` |
+| 龍息爆發官方特效與音效（候選版） | ragassets `/effect/str`、`/effect/texture`、`/effect/sound`；檔名與音效名取自 roBrowserLegacy [EffectTable.js](https://github.com/MrAntares/roBrowserLegacy/blob/2f9a9d6cf5b04a8ac7a44077080772046e15bcb7/src/DB/Effects/EffectTable.js) | `hans/overlay/assets/str/str_dk_breath*/`、`sounds/dk_dragonic_breath.wav` |
+| 原始特效 APNG（43 招） | 同上；逐招檔案清單見[特效對照大集合](effects.html) | `j4-gif/official/` |
 | 職業 ID、技能 ID、前置、AP、素質成長、等級上限 | rAthena（見下方「資料依據」） | 本文件內文 |
 
 #### 資料依據（rAthena，GPL；只參考數值與名稱，不含圖檔）
@@ -466,6 +469,84 @@ v2 只有命中累積，小怪清得快的時候反而放不了幾次。v3 改�
 - 驗證：本機訓練場實際施放，無繪製錯誤；預覽重錄為 `j4-gif/dragon_knight_1_v4.gif`。
 - 限制：合成圖含騎士，性別與髮型固定（男、`head=1`），不跟玩家外觀變。
 - 候選版 `dk_breath_alt.js` 仍用三轉龍，未更動。
+
+### 技能特效素材（2026-12-05 查證）
+
+結論：**四轉官方技能特效抓得到**。[roBrowserLegacy](https://github.com/MrAntares/roBrowserLegacy) 有技能 → `.str` 檔名對照，ragassets 可用檔名抓到圖層資料與貼圖。目前四轉畫面仍採用 `j4fx/` 手繪；龍息爆發另有官方特效候選版供比較。48 招的手繪版與原始特效並排見[特效對照大集合](effects.html)。
+
+> 更正：先前寫「四轉抓不到官方畫面」是錯的。當時只查了 ragassets 的 `/effect/skill-map`，那份對照沒有四轉的視覺特效 ID。
+
+| 來源 | 特效內容 | 四轉可用性 |
+|---|---|---|
+| roBrowserLegacy `src/DB/Skills/SkillEffect.js`、`src/DB/Effects/EffectTable.js`（GPL-3.0） | 技能 → `.str` 檔名與音效名 | 本文件 48 招中 46 招有畫面檔（167 個不重複檔）、40 招有音效；獵鷹迴旋、蜃氣沒有畫面檔 |
+| ragassets `/effect/str?file=<路徑>`、`/effect/texture?file=<路徑>` | `.str` 圖層資料與貼圖（不輸出成圖片或 GIF） | 抽查龍騎士三招的 `.str` 與一張貼圖都抓得到；其餘 43 招未逐一確認 |
+| ragassets `/effect/skill-map`、`/effect/table` | 技能 → 特效與音效對照（較舊） | `5201`–`6999` 的 176 筆只有音效 |
+| [ragnarokoffline.app](https://github.com/Flux159/ragnarokoffline.app)（GPL-3.0） | 本機跑 rAthena＋roBrowserLegacy 的遊戲程式 | 可在遊戲中看特效；要自備客戶端，不附素材 |
+| [rathena `doc/effect_list.md`](https://github.com/rathena/rathena/blob/master/doc/effect_list.md) | 客戶端特效 ID 與名稱（`@effect` 測試用） | 沒有看到四轉技能標示；不含檔案 |
+| 專案既有 `mirror/assets/str/` | 一～二轉與通用的 `str_*` 特效 | 依「七、特效規則」只能當命中火花，每招最多 1 種 |
+
+- 龍騎士範例：`/effect/str?file=dragon_knight/dragonic_breath/dragonic_breath/dragonic_breath`（60 fps、9 層、22 張貼圖）；貼圖路徑為同一資料夾加檔名。
+- 轉檔用 `tools/convert_ro_str.py`（欄位改名＋加法混色貼圖的黑底轉透明）；直接沿用官方特效要先改「七、特效規則」。目前只轉了龍息爆發。
+- 目前接上的音效取自 ragassets 對照：先查 `/effect/skill-map` 的 `wav`，再抓 `/effect/sound?file=<wav>`。roBrowserLegacy 另有部分招式的音效名（例如龍息爆發 `effect/dk_dragonic_breath`），尚未抓。
+- **已接上**：34 招、43 個音檔放在 `hans/overlay/assets/sounds/`，登錄於 `manifest.json`；`j4fx/sfx.js`（`mirror/j4preview/` 同步）要在各職業模組之後載入，施放時疊在原本音效上，多鍵的招每 400ms 依序播放。`j4-preview.html` 每招有播放鈕。
+- 沒有音效的 14 招：龍息爆發、星辰打擊、元素粉碎、野性步伐、玫瑰綻放、聖花、能量砲擊、狂亂荊棘、爆裂粉塵、旭日／明月踢、星光踢、五行陣、蜃氣、手榴彈齊落。
+- GIF 沒有聲音；音效只在訓練場施放與預覽頁播放鈕聽得到。
+
+<details markdown="1">
+<summary markdown="span">34 招各自用到的音效檔（ragassets `/effect/sound?file=`）</summary>
+
+| 招式 | 音效名 |
+|---|---|
+| 斬裂狂潮 Hack and Slasher | `effect/dk_hackandslasher` |
+| 魔龍僕武 Servant Weapon | `effect/dk_servantweapon` |
+| 大審判 Grand Judgement | `effect/ig_grand_judgement` |
+| 盾擊射 Shield Shooting | `effect/ig_shield_shooting` |
+| 十字聖雨 Cross Rain | `effect/ig_cross_rain` |
+| 赤焰箭／凍結斬 Crimson Arrow／Frozen Slash | `effect/ag_frozen_slash` |
+| 毀滅颶風 Destructive Hurricane | `effect/ag_destructive_hurricane` |
+| 鑽石風暴／雷電大地 Diamond Storm／Lightning Land | `effect/em_diamond_storm`、`effect/em_lightning_land` |
+| 劇毒沼澤 Venom Swamp | `effect/em_venom_swamp` |
+| 疾風暴 Gale Storm | `effect/wh_galestorm` |
+| 獵鷹迴旋 Hawk Boomerang | `effect/wh_hawkboomerang` |
+| 金屬狂怒 Metallic Fury | `effect/tr_metalic_fury` |
+| 節奏射擊 Rhythm Shooting | `effect/tr_rhythmshooting` |
+| 神裁 Arbitrium | `effect/cd_arbitrium` |
+| 聖靈風暴 Pneumaticus Procella | `effect/cd_pneumaticus_procella` |
+| 第三懲戒 Third Punish | `effect/iq_third_punish` |
+| 第一烙印→第二審判 First Brand→Second Judgement | `effect/iq_first_brand`、`effect/iq_second_judgement` |
+| 爆氣衝擊 Explosion Blaster | `effect/iq_exposion_blaster` |
+| 永恆斬 Eternal Slash | `effect/shc_eternal_slash` |
+| 野性衝擊 Savage Impact | `effect/shc_savage_impact` |
+| 影刺 Shadow Stab | `effect/shc_shadow_stab` |
+| 深淵方陣 Abyss Square | `effect/abc_abyss_square` |
+| 深淵匕首 Abyss Dagger | `effect/abc_abyss_dagger` |
+| 厄運突擊 Unlucky Rush | `effect/abc_unlucky_rush` |
+| 斧踏震→衝擊地震 Axe Stomp→Rush Quake | `effect/mt_axe_stomp`、`effect/mt_rush_quake` |
+| 攻擊機械 Attack Machine | `effect/mt_a_machine` |
+| 酸化區域 Acidified Zone | `effect/bo_acidified_zone_water`、`effect/bo_acidified_zone_ground`、`effect/bo_acidified_zone_wind`、`effect/bo_acidified_zone_fire` |
+| 全天之星 All in the Sky | `effect/ske_all_in_the_sky` |
+| 四方神符 Talisman of Four Bearing God | `effect/soa_talisman_of_four_bearing_god` |
+| 四神符（輪替） Blue Dragon／White Tiger／Red Phoenix／Black Tortoise | `effect/soa_talisman_of_blue_dragon`、`effect/soa_talisman_of_white_tiger`、`effect/soa_talisman_of_red_phoenix`、`effect/soa_talisman_of_black_tortoise` |
+| 夢魘 Kunai — Nightmare | `effect/ss_hitouakumu` |
+| 苦無折射 Kunai — Refraction | `effect/ss_kunaikussetsu` |
+| 唯一一發 Only One Bullet | `effect/nw_only_one_bullet` |
+| 螺旋射擊 Spiral Shooting | `effect/nw_spiral_shooting` |
+
+</details>
+
+### 來源版本與授權
+
+取用日期 2026-12-05。RO 的角色、怪物、圖示、特效與音效版權屬 Gravity Co., Ltd. 及原作者；下列授權只涵蓋各專案的程式與其整理的資料。
+
+| 實際用到的來源 | 版本 | 授權 | 用在哪 |
+|---|---|---|---|
+| [ragassets](https://github.com/adsonpleal/ragassets) 與公開站 `https://assets.latam-tools.com.br` | 公開站（拉丁美洲版客戶端），無版本號 | MIT | 角色站姿、坐騎、圖示、音效、特效檔與貼圖 |
+| [roBrowserLegacy](https://github.com/MrAntares/roBrowserLegacy)：[SkillEffect.js](https://github.com/MrAntares/roBrowserLegacy/blob/2f9a9d6cf5b04a8ac7a44077080772046e15bcb7/src/DB/Skills/SkillEffect.js)、[EffectTable.js](https://github.com/MrAntares/roBrowserLegacy/blob/2f9a9d6cf5b04a8ac7a44077080772046e15bcb7/src/DB/Effects/EffectTable.js)、[SkillUnit.js](https://github.com/MrAntares/roBrowserLegacy/blob/2f9a9d6cf5b04a8ac7a44077080772046e15bcb7/src/DB/Skills/SkillUnit.js) | `2f9a9d6` | GPL-3.0 | 技能 → 特效檔名與音效名、地面單位特效 |
+| roBrowserLegacy PR [1441](https://github.com/MrAntares/roBrowserLegacy/pull/1441)、[1445](https://github.com/MrAntares/roBrowserLegacy/pull/1445)、[1447](https://github.com/MrAntares/roBrowserLegacy/pull/1447)、[1449](https://github.com/MrAntares/roBrowserLegacy/pull/1449)、[1457](https://github.com/MrAntares/roBrowserLegacy/pull/1457)、[1465](https://github.com/MrAntares/roBrowserLegacy/pull/1465) | 2026-10 起合併 | — | 四轉特效現況與缺少原因（只引用說明與連結） |
+| [ragnarokoffline.app #309](https://github.com/Flux159/ragnarokoffline.app/issues/309) | 2026-12-05 讀取 | — | 缺美術清單、蜃氣素材資料夾名稱 |
+| rAthena：[skill_db.yml](https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/db/re/skill_db.yml)、[skill_tree.yml](https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/db/re/skill_tree.yml)、[job_stats.yml](https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/db/re/job_stats.yml)、[job_exp.yml](https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/db/re/job_exp.yml)、[mmo.hpp](https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/src/common/mmo.hpp) | `1c33058`（連結版本；設計數值取自同日 master） | GPL-3.0 | 技能、職業 ID、前置、AP、素質、等級上限 |
+
+查過但沒有採用其內容：zrenderer、Divine Pride、StrategyWiki、The Spriters Resource、Ragnarok Research Lab、Sprite Viewer／SpriteEditor、itch.io 素材包、latamvisuais、ragnarokoffline.app 程式本體、rathena `effect_list.md`、roBrowser 公開素材站 `grf.robrowser.com`。
 
 ### 使用注意
 
